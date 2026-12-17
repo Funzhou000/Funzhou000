@@ -1,0 +1,60 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # daily, 00:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Snake over the contribution graph
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#B4566A&color_dots=#EEF0E7,#D2E1C5,#A8C699,#7EA273,#557D4B
+            dist/snake-dark.svg?palette=github-dark&color_snake=#E28EA1&color_dots=#1A211B,#2B4A2D,#3E6D3F,#5D9558,#8CC47E
+
+      - name: Generate profile SVGs and merged-PR counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate.py dist
+
+      # Publish SVGs to the orphan `output` branch, then pin README.md to that exact
+      # commit SHA so GitHub Camo never serves stale cached images.
+      - name: Publish assets and pin README to commit SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bot_name="github-actions[bot]"
+          bot_mail="41898282+github-actions[bot]@users.noreply.github.com"
+          cd dist
+          git init -q -b output
+          git add -A
+          git -c user.name="$bot_name" -c user.email="$bot_mail" commit -q -m "Refresh profile assets"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+          sha=$(git rev-parse HEAD)
+          cd ..
+          python3 scripts/generate.py --readme "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${sha}"
+          if git diff --quiet README.md; then
+            echo "README unchanged"
+          else
+            git add README.md
+            git -c user.name="$bot_name" -c user.email="$bot_mail" commit -q -m "Pin profile images to ${sha:0:7}"
+            git push -q origin HEAD:main
+          fi
