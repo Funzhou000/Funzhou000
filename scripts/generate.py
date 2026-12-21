@@ -24,7 +24,7 @@ DISPLAY_NAME = "Li Fangzhou"
 SUBTITLE = "Java Backend & AI Infra · CS '28"
 EPIGRAPH = (
     "Focused on high-concurrency backend systems, distributed consistency, "
-    "and LLM / MCP infrastructure."
+    "and LLM gateway / MCP infra."
 )
 CORE_STACK = (
     "Java 21 · Spring Boot · Redis / Lua · MySQL · Redisson · "
@@ -70,6 +70,16 @@ THEMES = {
 
 PROJECTS = [
     dict(
+        slug="langchain4j",
+        name="LangChain4j",
+        role="Contributor",
+        repo="langchain4j/langchain4j",
+        url="https://github.com/langchain4j/langchain4j/pulls?q=is%3Apr+author%3AFunzhou000+is%3Amerged",
+        desc="MCP fixes: WebSocket error cleanup (#7564, latest) & IOException propagation (#7565).",
+        badge="2 merged pull requests",
+        track_prs=True,
+    ),
+    dict(
         slug="redisson",
         name="Redisson",
         role="Contributor",
@@ -77,16 +87,6 @@ PROJECTS = [
         url="https://github.com/redisson/redisson/pull/7448",
         desc="Fixed RMapCache RedisReadonlyException on read-only replicas, with Testcontainers tests.",
         badge="PR #7448 · Merged",
-        track_prs=True,
-    ),
-    dict(
-        slug="langchain4j",
-        name="LangChain4j",
-        role="Contributor",
-        repo="langchain4j/langchain4j",
-        url="https://github.com/langchain4j/langchain4j/pull/7565",
-        desc="Propagated IOException in MCP JsonRpcIoHandler.submit, fixing silent transport failures.",
-        badge="PR #7565 · Merged",
         track_prs=True,
     ),
     dict(
@@ -99,17 +99,16 @@ PROJECTS = [
         badge="87.0k RPS · P99 -74%",
         track_prs=False,
     ),
-    # Uncomment after pushing docs/rfc/001-quota-billing.md (or commits) to Funzhou000/bella-openapi:
-    # dict(
-    #     slug="bella-openapi",
-    #     name="Bella OpenAPI (Fork)",
-    #     role="Active Work",
-    #     repo=f"{OWNER}/bella-openapi",
-    #     url=f"https://github.com/{OWNER}/bella-openapi/blob/main/docs/rfc/001-quota-billing.md",
-    #     desc="Quota & billing consistency — RFC-001: Redis Lua atomic freeze, Stream & MySQL ledger.",
-    #     badge="RFC-001 · AI Gateway",
-    #     track_prs=False,
-    # ),
+    dict(
+        slug="bella-openapi",
+        name="Bella OpenAPI (Fork)",
+        role="Active Work",
+        repo=f"{OWNER}/bella-openapi",
+        url=f"https://github.com/{OWNER}/bella-openapi/blob/develop/docs/rfc/001-quota-billing.md",
+        desc="AI gateway quota ledger: RFC-001, DDL/jOOQ core & atomic Redis Lua freeze/commit.",
+        badge="RFC-001 · PR-2 / 6 WIP",
+        track_prs=False,
+    ),
 ]
 
 PARTICULARS = [
