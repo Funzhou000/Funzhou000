@@ -76,7 +76,7 @@ PROJECTS = [
         repo="langchain4j/langchain4j",
         url="https://github.com/langchain4j/langchain4j/pulls?q=is%3Apr+author%3AFunzhou000+is%3Amerged",
         desc="MCP fixes: WebSocket error cleanup (#7564, latest) & IOException propagation (#7565).",
-        badge="2 merged pull requests",
+        badge="2 Merged",
         track_prs=True,
     ),
     dict(
@@ -411,7 +411,7 @@ def entry(t, i, p, count, last):
     )
     badge = p.get("badge")
     if p.get("track_prs") and count and count > 1:
-        badge = f"{count} merged pull requests"
+        badge = f"{count} Merged"
     if badge:
         body += text(rx, 51, badge, 13, t["accent"], True, anchor="end")
     if not last:
